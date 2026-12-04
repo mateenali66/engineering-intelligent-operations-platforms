@@ -60,8 +60,8 @@ Run any lab on its own from `labs/` (e.g. `python lab1_nannyml_cbpe.py`).
 All three runnable labs resolve and run in ONE Python 3.12 environment:
 `nannyml==0.13.1`, `evidently==0.7.21`, `river==0.25.0`,
 `prometheus-client==0.25.0`, `scikit-learn==1.9.0` (same pin as Ch6/Ch9/Ch11),
-sharing `pandas==3.0.3`, `numpy==2.5.0`, `scipy==1.18.0` with no conflicting
-pins.
+sharing `pandas==3.0.6`, `numpy==2.5.3`, `scipy==1.18.1`, also pinned, because
+pandas 3.1 removed a function Evidently 0.7.21 imports.
 
 **Python 3.12, not 3.14.** NannyML 0.13.1 pins `python <3.13`, the same kind of
 version pin Chapter 11 hit with MLServer. River needs `>=3.11` and Evidently

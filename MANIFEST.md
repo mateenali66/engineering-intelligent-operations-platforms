@@ -296,7 +296,8 @@ This file lists, chapter by chapter, what the companion code was tested against,
 - **CI jobs**
   - `ch13-llmops`.
 - **Tested versions**
-  - `ch13-llmops-discipline/labs/requirements.txt`: opentelemetry-api 1.42.1, opentelemetry-sdk 1.42.1, opentelemetry-semantic-conventions 0.63b1, opentelemetry-exporter-otlp 1.42.1, deepeval 4.0.6, pytest 8.4.2.
+  - `ch13-llmops-discipline/labs/requirements.txt`: opentelemetry-api 1.42.1, opentelemetry-sdk 1.42.1, opentelemetry-semantic-conventions 0.63b1, opentelemetry-exporter-otlp 1.42.1, deepeval 4.0.6, pytest 8.4.2, sentry-sdk 2.70.0.
+  - sentry-sdk is pinned since 4 Dec 2026. deepeval 4.0.6 passes `profiles_sample_rate` to `sentry_sdk.init`, which sentry-sdk 3.x rejects.
   - Python 3.14.
 - **What CI runs**
   - ruff, then `py_compile` on `lab2_ragas_online.py`.

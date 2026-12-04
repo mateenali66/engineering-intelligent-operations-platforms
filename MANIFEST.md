@@ -274,7 +274,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
   - `ch12-monitoring`.
 - **Tested versions**
   - `ch12-ml-monitoring-drift/labs/requirements.txt`: nannyml 0.13.1, evidently 0.7.21, river 0.25.0, prometheus-client 0.25.0, scikit-learn 1.9.0.
-  - The same file says pandas 3.0.3, numpy 2.5.0 and scipy 1.18.0 come in transitively. They are not pinned.
+  - pandas, numpy and scipy come in transitively. The CI run of 24 Sep 2026 resolved pandas 3.0.6, numpy 2.5.3 and scipy 1.18.1. They are not pinned.
   - promtool from Prometheus 3.12.0 (`PROM_VER=3.12.0` in ci.yml).
   - Python 3.12.
 - **What CI runs**

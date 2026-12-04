@@ -22,6 +22,10 @@ opentelemetry-exporter-otlp==1.42.1
 # pytest plugin, so `pytest lab2_eval_gate.py` and `deepeval test run` both work.
 deepeval==4.0.6
 pytest==8.4.2
+# deepeval 4.0.6 calls sentry_sdk.init(profiles_sample_rate=...) at import time.
+# sentry-sdk 3.x removed that option and raises TypeError, so pin the 2.x line
+# the green CI run of 24 Sep 2026 resolved.
+sentry-sdk==2.70.0
 
 # NOTE: Ragas is intentionally NOT pinned here. It is the production/online RAG
 # metric (lab2_ragas_online.py, validation-only). ragas==0.4.3 could not be

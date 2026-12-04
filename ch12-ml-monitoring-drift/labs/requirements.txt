@@ -10,5 +10,9 @@ evidently==0.7.21
 river==0.25.0
 prometheus-client==0.25.0
 scikit-learn==1.9.0
-# Pulled in transitively and shared cleanly across all three libraries on 3.12:
-# pandas==3.0.3, numpy==2.5.0, scipy==1.18.0 (no conflicting pins).
+# Shared by all three libraries. Pinned to the versions the green CI run of
+# 24 Sep 2026 resolved. Left unpinned, pandas 3.1 breaks Evidently 0.7.21, which
+# imports pandas.core.dtypes.common.infer_dtype_from_object at import time.
+pandas==3.0.6
+numpy==2.5.3
+scipy==1.18.1

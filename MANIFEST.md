@@ -273,8 +273,8 @@ This file lists, chapter by chapter, what the companion code was tested against,
 - **CI jobs**
   - `ch12-monitoring`.
 - **Tested versions**
-  - `ch12-ml-monitoring-drift/labs/requirements.txt`: nannyml 0.13.1, evidently 0.7.21, river 0.25.0, prometheus-client 0.25.0, scikit-learn 1.9.0.
-  - The same file says pandas 3.0.3, numpy 2.5.0 and scipy 1.18.0 come in transitively. They are not pinned.
+  - `ch12-ml-monitoring-drift/labs/requirements.txt`: nannyml 0.13.1, evidently 0.7.21, river 0.25.0, prometheus-client 0.25.0, scikit-learn 1.9.0, pandas 3.0.6, numpy 2.5.3, scipy 1.18.1.
+  - pandas, numpy and scipy are pinned since 4 Dec 2026. pandas 3.1 removed `infer_dtype_from_object`, which Evidently 0.7.21 imports.
   - promtool from Prometheus 3.12.0 (`PROM_VER=3.12.0` in ci.yml).
   - Python 3.12.
 - **What CI runs**
@@ -296,7 +296,8 @@ This file lists, chapter by chapter, what the companion code was tested against,
 - **CI jobs**
   - `ch13-llmops`.
 - **Tested versions**
-  - `ch13-llmops-discipline/labs/requirements.txt`: opentelemetry-api 1.42.1, opentelemetry-sdk 1.42.1, opentelemetry-semantic-conventions 0.63b1, opentelemetry-exporter-otlp 1.42.1, deepeval 4.0.6, pytest 8.4.2.
+  - `ch13-llmops-discipline/labs/requirements.txt`: opentelemetry-api 1.42.1, opentelemetry-sdk 1.42.1, opentelemetry-semantic-conventions 0.63b1, opentelemetry-exporter-otlp 1.42.1, deepeval 4.0.6, pytest 8.4.2, sentry-sdk 2.70.0.
+  - sentry-sdk is pinned since 4 Dec 2026. deepeval 4.0.6 passes `profiles_sample_rate` to `sentry_sdk.init`, which sentry-sdk 3.x rejects.
   - Python 3.14.
 - **What CI runs**
   - ruff, then `py_compile` on `lab2_ragas_online.py`.

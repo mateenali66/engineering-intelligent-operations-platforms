@@ -22,3 +22,6 @@ pytest==9.1.1
 #
 # --- OPTIONAL supply-chain tools (optional local run, not a CI job, Python 3.12) ----------------------
 # modelscan==0.8.8 (Requires-Python <3.13), model-signing==1.1.1, cyclonedx-bom==7.3.0.
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

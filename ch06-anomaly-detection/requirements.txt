@@ -10,3 +10,6 @@ fastapi==0.138.0
 pydantic==2.12.5
 uvicorn[standard]==0.49.0
 httpx==0.28.1
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

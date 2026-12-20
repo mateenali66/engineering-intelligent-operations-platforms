@@ -34,3 +34,6 @@ sentry-sdk==2.70.0
 # langchain-community 0.4.x line removed, so even its non-LLM ExactMatch metric
 # is unreachable without an LLM-stack install that CI does not carry. The
 # DeepEval gate above is the offline path; Ragas runs locally with a judge model.
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

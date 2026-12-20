@@ -3,3 +3,6 @@ mlserver-sklearn==1.7.1
 scikit-learn==1.9.0
 numpy==2.4.6
 httpx==0.28.1
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

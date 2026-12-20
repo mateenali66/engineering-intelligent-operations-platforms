@@ -16,8 +16,10 @@ This file lists, chapter by chapter, what the companion code was tested against,
   - ruff 0.9.10 (`pip install ruff==0.9.10` in every job except `yaml-lint`, `iac-clean`, `iac-insecure` and `iac-policy`).
   - yamllint 1.35.1 (`pip install yamllint==1.35.1` in `yaml-lint`, `ch12-monitoring`, `ch13-llmops` and `ch17-platform`).
   - yamllint config in every job: `extends: default`, `line-length` max 120, `document-start` disabled. `ch17-platform` also sets `comments: {min-spaces-from-content: 1}`.
+- **Python package pins**
+  - Each lab's `requirements.txt` pins its top-level packages and ends with `-c constraints.txt`. The `constraints.txt` beside it fixes the exact version of every package those pull in, so CI and a reader's `pip install -r requirements.txt` get the same set. `scripts/update-constraints.sh` regenerates them with `uv pip compile --universal` from the Python version each job uses. The versions listed per chapter below are the top-level pins.
 - **Triggers**
-  - Push and pull request to `main`. Every job gates the build except `iac-insecure`.
+  - Push and pull request to `main`, a weekly run on Mondays at 06:17 UTC, and a manual run (`workflow_dispatch`). Every job gates the build except `iac-insecure`.
 
 ## Chapter 1: The Convergence of AI and Operations
 
@@ -61,7 +63,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
 - **CI jobs**
   - `yaml-lint`, `ch03-python`.
 - **Tested versions**
-  - Python packages, pinned in `ch03-observability/requirements.txt` and in the `ch03-python` install step: pandas 2.2.3, pyarrow 17.0.0, s3fs 2024.10.0, drain3 0.9.11, opentelemetry-proto 1.27.0.
+  - Python packages, pinned in `ch03-observability/requirements.txt`, which the `ch03-python` job installs: pandas 2.2.3, pyarrow 17.0.0, s3fs 2024.10.0, drain3 0.9.11, opentelemetry-proto 1.27.0.
   - Collector image `otel/opentelemetry-collector-contrib:0.135.0` in `operator/otel-collector-cr.yaml` and `operator/trace-affinity-test/gateway-test-cr.yaml`.
   - Operator `v0.135.0` and cert-manager `v1.21.2` in `operator/trace-affinity-test/run.sh`.
   - The README table also lists Prometheus 3.5.0, Grafana Tempo 2.8.2, Grafana Loki 3.5.5, Grafana 11.6.0 and OpenTelemetry Demo 2.0.x. These are stated in the README only, not pinned in a file CI uses.
@@ -91,7 +93,8 @@ This file lists, chapter by chapter, what the companion code was tested against,
   - Checkov 3.3.1, pinned in `ch04-iac-ai-era/versions.md` and in the `iac-clean` and `iac-insecure` install steps.
   - Trivy 0.71.1, pinned in `versions.md` and in the `iac-clean` and `iac-insecure` install steps.
   - Conftest 0.68.2, pinned in `versions.md` and in the `iac-policy` install step.
-  - Terraform 1.15.6, OpenTofu 1.12.3, hashicorp/aws 6.58.0 (`~> 6.0`), hashicorp/kubernetes 2.x (`~> 2.0`), Python 3.12, all in `versions.md`.
+  - Terraform 1.15.6, OpenTofu 1.12.3, hashicorp/aws 6.58.0 (`~> 6.0`), hashicorp/kubernetes 2.38.0 (`~> 2.0`), Python 3.12, all in `versions.md`.
+  - `clean-module/.terraform.lock.hcl` locks aws 6.58.0 and kubernetes 2.38.0, and `generated-module/.terraform.lock.hcl` locks aws 6.58.0, with hashes for darwin_arm64, darwin_amd64, linux_amd64, linux_arm64 and windows_amd64. `terraform init` installs these versions, the ones the policy fixtures were made with.
   - `required_version = ">= 1.9"`, aws `~> 6.0` and kubernetes `~> 2.0` in `clean-module/versions.tf`.
   - `nvcr.io/nvidia/k8s-device-plugin:v0.17.0` in `k8s/nvidia-device-plugin.yaml` and `clean-module/device-plugin.tf`.
 - **What CI runs**
@@ -157,7 +160,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
 - **CI jobs**
   - `ch07-python`.
 - **Tested versions**
-  - `ch07-finops-aiops/requirements.txt` and the CI install step: numpy 2.4.6, pandas 2.3.3, scikit-learn 1.9.0, statsmodels 0.14.6.
+  - `ch07-finops-aiops/requirements.txt`, which the CI job installs: numpy 2.4.6, pandas 2.3.3, scikit-learn 1.9.0, statsmodels 0.14.6.
 - **What CI runs**
   - ruff, `py_compile` on every `.py` file, then `run_smoke.py`. It ingests synthetic FOCUS billing, flags the spend spike with the Chapter 6 detector and forecasts with SARIMAX.
   - `right_size` sizes the next 7 days from the forecast's 80% upper bound under a 75% utilization ceiling and caps a cut at 25% (`pipeline/forecast.py`). The smoke test asserts the action is `hold`, then exercises the `downsize` and `scale up` branches on the same forecast. It also runs `pipeline/backtest.py`, which refits weekly once it has 28 days of history and counts how often actual spend exceeded the one-week 80% upper bound (14 of 85 normal days on this data).
@@ -176,7 +179,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
 - **CI jobs**
   - `ch08-python`, `yaml-lint`.
 - **Tested versions**
-  - `ch08-chaos-engineering/requirements.txt` and the CI install step: numpy 2.4.6, pandas 2.3.3, pyarrow 24.0.0, scikit-learn 1.9.0, PyYAML 6.0.2.
+  - `ch08-chaos-engineering/requirements.txt`, which the CI job installs: numpy 2.4.6, pandas 2.3.3, pyarrow 24.0.0, scikit-learn 1.9.0, PyYAML 6.0.2.
   - Chaos Mesh 2.8.2 is named in the requirements comment, and the README says 2.8.x. LitmusChaos 3.x. Neither is installed in CI.
   - Manifests target `chaos-mesh.org/v1alpha1`.
 - **What CI runs**
@@ -198,7 +201,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
   - `ch09-python`.
 - **Tested versions**
   - `ch09-mlops-fundamentals/requirements.txt`: mlflow 3.14.0, skops 0.14.0, scikit-learn 1.9.0, numpy 2.4.6, dvc[s3] 3.67.1.
-  - CI installs mlflow 3.14.0, skops 0.14.0, scikit-learn 1.9.0 and numpy 2.4.6, then `dvc==3.67.1` (without the `[s3]` extra) for the DVC step.
+  - CI installs the requirements file, so the DVC step uses the same `dvc[s3]` 3.67.1.
   - `.github/workflows/model-validation-gate.yml` pins `actions/checkout@v7.0.1`, `actions/setup-python@v7.0.0` and Python 3.12.
 - **What CI runs**
   - ruff, `py_compile`, then `run_smoke.py`. It trains the detector on the normal rows of the DVC-tracked `data/telemetry.csv` (Chapter 6's normal-only rule) and tags the run with `dataset.md5`, registers it to a SQLite-backed MLflow 3 registry, confirms the version exists, and runs `scripts/validate_metric.py` on a passing and a regressing metric. It then promotes the version with `promote.py` and walks the trail from `@production` back to the dataset hash (Table 9-4).
@@ -352,7 +355,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
   - `ch15-rag`.
 - **Tested versions**
   - `ch15-rag-operations/requirements.txt`: psycopg[binary] 3.3.4, pgvector 0.4.2, sentence-transformers 5.6.0, flashrank 0.2.10, pytest 8.4.2, trulens-core 2.8.1.
-  - Service image `pgvector/pgvector:pg17` in ci.yml. The ci.yml comment and requirements file say it bundles pgvector extension 0.8.3.
+  - Service image `pgvector/pgvector:0.8.3-pg17` in ci.yml: pgvector extension 0.8.3 on Postgres 17. The floating `pg17` tag moved to pgvector 1.0.0 on 8 Dec 2026, so the version is pinned in the tag.
   - Python 3.12.
 - **What CI runs**
   - A Postgres and pgvector service container starts first.
@@ -370,7 +373,7 @@ This file lists, chapter by chapter, what the companion code was tested against,
   - The requirements file names `langchain==1.3.10` and `langgraph==1.2.6` for running `agent.py` locally with a key. These are not installed.
   - Production embeddings, Cohere Rerank and the context writer need a key (README).
 - **Local tests outside CI**
-  - `labs/lab1_hybrid_retrieval.py` through `lab4_eval_gate.py` against a local `pgvector/pgvector:pg17` container (README). CI does not run these files directly.
+  - `labs/lab1_hybrid_retrieval.py` through `lab4_eval_gate.py` against a local `pgvector/pgvector:0.8.3-pg17` container (README). CI does not run these files directly.
 
 ## Chapter 16: Securing and Governing AI Systems
 

@@ -4,3 +4,6 @@ pyarrow==17.0.0
 s3fs==2024.10.0
 drain3==0.9.11
 opentelemetry-proto==1.27.0
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

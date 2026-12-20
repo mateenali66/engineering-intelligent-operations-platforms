@@ -3,3 +3,6 @@
 # only dependency is the test runner. No LLM, no cluster, no network, no GPU: the
 # point of the lab is the assist-and-approve CONTROL boundary, not a model.
 pytest==8.4.2
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

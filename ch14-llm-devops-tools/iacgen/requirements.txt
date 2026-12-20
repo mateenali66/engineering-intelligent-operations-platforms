@@ -11,3 +11,6 @@ checkov==3.3.1
 
 # Test runner for the CI assertions (labs are also runnable as plain scripts).
 pytest==8.3.4
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

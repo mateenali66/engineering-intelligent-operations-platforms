@@ -6,3 +6,6 @@ pandas==2.3.3
 pyarrow==24.0.0
 scikit-learn==1.9.0
 PyYAML==6.0.2
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt

@@ -35,7 +35,7 @@ against it. No API key, no GPU.
 ```bash
 docker run -d --name ch15pg -p 5432:5432 \
   -e POSTGRES_USER=copilot -e POSTGRES_PASSWORD=copilot -e POSTGRES_DB=incidentcopilot \
-  pgvector/pgvector:pg17
+  pgvector/pgvector:0.8.3-pg17
 
 python3.12 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
@@ -51,7 +51,7 @@ and the FlashRank reranker (`ms-marco-TinyBERT-L-2-v2`, ~3.3 MB ONNX).
 
 ## Pinned versions (Python 3.12)
 
-`pgvector/pgvector:pg17` (extension 0.8.3), `psycopg[binary]==3.3.4`,
+`pgvector/pgvector:0.8.3-pg17` (extension 0.8.3), `psycopg[binary]==3.3.4`,
 `pgvector==0.4.2` (client adapter), `sentence-transformers==5.6.0`,
 `flashrank==0.2.10`, `trulens-core==2.8.1`, `pytest==8.4.2`. Ragas is NOT
 installed: `ragas==0.4.3` cannot be imported against langchain 1.x (it loads a
@@ -62,7 +62,7 @@ and the LangGraph `create_agent` loop need a key and are validation-only.
 
 ## What CI proves (and what it does not)
 
-The `ch15-rag` job runs against a `pgvector/pgvector:pg17` service container:
+The `ch15-rag` job runs against a `pgvector/pgvector:0.8.3-pg17` service container:
 schema + ingest, dense retrieval, Postgres lexical retrieval, RRF fusion, the
 FlashRank reranker, the contextual A/B, and the deterministic eval gate all run
 for real. The LLM answer generation, the live Ragas faithfulness judge, the

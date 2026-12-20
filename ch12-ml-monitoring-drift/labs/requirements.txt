@@ -16,3 +16,6 @@ scikit-learn==1.9.0
 pandas==3.0.6
 numpy==2.5.3
 scipy==1.18.1
+
+# Exact versions of everything the packages above pull in, as tested in CI.
+-c constraints.txt
